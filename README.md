@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# Lab 3 Context API Implementation (Lab 10.3 - Context API)
+# Author
+Dewan Mahmud (Rocky)
+Software Engineering Student - Per Scholas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Project Overview
+- This project is a React Todo application built to practice state management using the Context API. The app demonstrates how shared state can be managed efficiently across multiple components without excessive prop passing.
+Through this lab, I focused on understanding component hierarchy, data flow, prop drilling, and how Context API solves common scaling issues in React applications.
 
-Currently, two official plugins are available:
+# Key Concepts Learned
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Parent–Child Component Structure
+- React applications are structured using a parent–child component hierarchy, where data flows from parent components down to child and sub-child components.
 
-## React Compiler
+## Prop Drilling
+- Prop drilling occurs when data is passed through multiple layers of components until it reaches the component that needs it. While this approach works for small applications, as explained by our instructor Tishana, it can become challenging and repetitive as the component tree grows.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Context API
+- The Context API allows shared state (such as todos, filters, or theme) to be accessed directly by components that need it—without prop drilling. This results in cleaner, more maintainable code.
 
-## Expanding the ESLint configuration
+# Visual Explanation (Diagram) - stored in the project root folder as flowchart.jpg (renamed from Image20251217110041.jpg for lab use)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## The following diagram was given by a flowchart shared by my instructor, Mr. Bryan, and helped me clearly understand the difference between prop drilling and Context API:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Green path - Prop Drilling (props passed through each level)
+- Red path - Context API (data accessed directly where needed)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Diagram included in this lab submission for reference 
+- When a value (such as theme or state) changes at the parent level, it automatically affects all child components-either through prop drilling or via Context.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+# Features
+- Add, edit, delete, and toggle todos
+- Filter todos (All / Active / Completed)
+- Clear completed todos
+- Light/Dark theme toggle using Context API
+- Clean and responsive UI
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+# Technologies Used
+- React
+- TypeScript
+- Context API
+- CSS
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Reflection
+- This lab helped me realize how powerful and practical React is for building scalable applications. Understanding the difference between prop drilling and Context API made state management concepts much clearer, and the visual flowchart played an important role in reinforcing how data flows through a React app.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+

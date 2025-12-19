@@ -1,35 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { ThemeToggleButton } from "./components/ThemeToggleButton";
+import { TodoInput } from "./components/TodoInput";
+import { FilterButtons } from "./components/FilterButtons";
+import { TodoList } from "./components/TodoList";
+import { useTheme } from "./contexts/ThemeContext";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const { theme } = useTheme();
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className={`app ${theme}`}>
+      <header className="row spaceBetween">
+        <h1>Dewan Mahmud Todo App React </h1>
+        <h5>Context API</h5>
+        <h6>
+          Dewan Mahmud (Rocky) Software Engineering Student at Per Scholas
+        </h6>
+        <ThemeToggleButton />
+      </header>
 
-export default App
+      <TodoInput />
+      <FilterButtons />
+      <TodoList />
+    </div>
+  );
+}
