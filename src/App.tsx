@@ -15,6 +15,18 @@ export default function App() {
         <h6>
           Dewan Mahmud (Rocky) Software Engineering Student at Per Scholas
         </h6>
+        <h6>
+          This project helped me realize how powerful and interesting React is,
+          which makes sense given that it was created by Facebook (Meta). I
+          gained a strong understanding of React's parent-child component
+          structure and how data flows from parent components to their children.
+          The flowchart shared by my instructor, Mr. Bryan, helped me visualize
+          how changes at the parent level such as a theme or color automatically
+          affect all child components. I also learned about prop drilling and
+          why it can become challenging in larger component trees, which made me
+          appreciate the value of the Context API for managing shared state
+          efficiently.
+        </h6>
         <ThemeToggleButton />
       </header>
 
