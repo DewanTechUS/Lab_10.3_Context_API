@@ -1,42 +1,58 @@
-#root {
-  max-width: 1280px;
+:root { font-family: system-ui, Arial, sans-serif; }
+html, body, #root { height: 100%; }
+
+body { margin: 0; background: #f5f5f5; }
+
+.app {
+  max-width: 700px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: 24px;
+  min-height: 100%;
+  box-sizing: border-box;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.app.light { background: #ffffff; color: #111; }
+.app.dark { background: #0f172a; color: #e5e7eb; }
+
+.row { display: flex; gap: 10px; align-items: center; }
+.spaceBetween { justify-content: space-between; flex-wrap: wrap; }
+
+.input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn {
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.btnActive { font-weight: 700; border-color: currentColor; }
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
 }
 
-.card {
-  padding: 2em;
+.item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
 }
 
-.read-the-docs {
-  color: #888;
-}
+.done { text-decoration: line-through; opacity: 0.7; }
+.muted { opacity: 0.75; }
