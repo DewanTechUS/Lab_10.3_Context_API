@@ -42,6 +42,5 @@ Through this lab, I focused on understanding component hierarchy, data flow, pro
 - CSS
 
 # Reflection
-- This lab helped me realize how powerful and practical React is for building scalable applications. Understanding the difference between prop drilling and Context API made state management concepts much clearer, and the visual flowchart played an important role in reinforcing how data flows through a React app.
-
+- This lab helped me understand how powerful and practical React is for building scalable applications. Learning the difference between prop drilling and the Context API made state management much clearer, and the visual flowchart provided by our instructor, Mr. Bryan, reinforced how data flows through a React application. I also applied the principle of Separation of Concerns by creating three focused contexts-TodoContext, FilterContext, and ThemeContext-as required by the lab. This approach allowed me to manage independent pieces of global state efficiently while keeping the component hierarchy clean and maintainable.
 
