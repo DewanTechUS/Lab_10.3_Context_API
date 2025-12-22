@@ -7,14 +7,14 @@ export function FilterButtons() {
   const { filter, setFilter } = useFilter();
 
   return (
-    <div className="row">
-      {filters.map((f) => (
+    <div className="centerButtons">
+      {filters.map((filterOption) => (
         <button
-          key={f}
-          className={`btn ${filter === f ? "btnActive" : ""}`}
-          onClick={() => setFilter(f)}
+          key={filterOption}
+          className={`btn ${filter === filterOption ? "btnActive" : ""}`}
+          onClick={() => setFilter(filterOption)}
         >
-          {f}
+          {filterOption}
         </button>
       ))}
     </div>
